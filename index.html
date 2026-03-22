@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Academic Reading — Full Practice Test</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#f7f5f0;--surface:#fff;--surface2:#f2efe8;--border:#ddd9ce;--border2:#c8c3b5;
+  --text:#1a1915;--text2:#5a5750;--text3:#9a9590;
+  --accent:#1a4a7a;--accent-light:#e8f0f8;--accent-mid:#4a7aaa;
+  --green:#2d6a4f;--green-light:#e8f4ee;--red:#8b2020;--red-light:#faeaea;
+  --amber:#7a4a10;--amber-light:#fdf3e0;--radius:10px;--radius-lg:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+.site-header{background:var(--accent);color:#fff;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:56px;position:sticky;top:0;z-index:100}
+.brand{font-family:'Lora',serif;font-size:17px;font-weight:600}
+.brand span{font-weight:400;opacity:.75;font-size:13px;margin-left:8px}
+.header-right{display:flex;align-items:center;gap:12px}
+.header-timer{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:6px 14px}
+.t-val{font-size:16px;font-weight:500;letter-spacing:1px;min-width:54px}
+.t-btn{font-size:12px;background:rgba(255,255,255,.18);border:none;border-radius:6px;color:#fff;padding:4px 10px;cursor:pointer;transition:background .15s}
+.t-btn:hover{background:rgba(255,255,255,.3)}
+.passage-tabs{display:flex;gap:4px}
+.ptab{font-size:12px;padding:5px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.7);cursor:pointer;transition:all .15s}
+.ptab.active,.ptab:hover{background:rgba(255,255,255,.2);color:#fff}
+
+.intro-banner{background:var(--accent-light);border-bottom:1px solid var(--border);padding:.85rem 2rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:500;letter-spacing:.6px;text-transform:uppercase;color:var(--accent);background:#fff;border:1px solid var(--border);border-radius:6px;padding:3px 10px}
+.intro-banner p{font-size:13px;color:var(--text2)}
+
+.layout{display:grid;grid-template-columns:1fr 440px;gap:0;max-width:1280px;margin:0 auto;height:calc(100vh - 56px - 44px)}
+@media(max-width:900px){.layout{grid-template-columns:1fr;height:auto}.passage-col{height:55vh}}
+
+.passage-col{overflow-y:auto;padding:2rem 2.5rem;border-right:1px solid var(--border)}
+.questions-col{overflow-y:auto;padding:1.5rem;background:var(--surface2)}
+
+.passage-section{display:none}.passage-section.active{display:block}
+.passage-header{display:flex;align-items:center;gap:10px;margin-bottom:1rem}
+.passage-badge{font-size:11px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;background:var(--accent);color:#fff;border-radius:5px;padding:2px 10px}
+.passage-title{font-family:'Lora',serif;font-size:21px;font-weight:600;line-height:1.35;margin-bottom:4px;color:var(--text)}
+.passage-meta{font-size:12px;color:var(--text3);margin-bottom:1.5rem;font-style:italic}
+.para{font-family:'Lora',serif;font-size:15px;line-height:1.85;margin-bottom:1.25rem;color:var(--text)}
+.para-label{display:inline-block;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;letter-spacing:.5px;background:var(--accent);color:#fff;border-radius:4px;padding:1px 7px;margin-right:8px;vertical-align:middle}
+
+.q-section{display:none}.q-section.active{display:block}
+.sec-header{display:flex;align-items:center;gap:8px;margin-bottom:1rem;margin-top:1.25rem}
+.sec-header:first-child{margin-top:0}
+.sec-num{font-size:11px;font-weight:500;letter-spacing:.5px;color:var(--accent);background:var(--accent-light);border:1px solid var(--border);border-radius:6px;padding:3px 10px;white-space:nowrap}
+.sec-title{font-size:13px;font-weight:500;color:var(--text)}
+.sec-instruction{font-size:12.5px;color:var(--text2);background:var(--amber-light);border-left:3px solid #e9a84c;border-radius:0 6px 6px 0;padding:8px 12px;margin-bottom:1rem;line-height:1.6}
+
+.q-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;margin-bottom:.75rem;transition:border-color .15s}
+.q-card:hover{border-color:var(--border2)}
+.q-num{font-size:10px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;color:var(--text3);margin-bottom:5px}
+.q-text{font-family:'Lora',serif;font-size:13.5px;line-height:1.65;color:var(--text);margin-bottom:10px}
+
+/* Matching headings */
+.heading-list{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;margin-bottom:1rem}
+.heading-list-title{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.5px;color:var(--text3);margin-bottom:8px}
+.heading-item{font-size:13px;font-family:'Lora',serif;padding:5px 0;border-bottom:0.5px solid var(--border);line-height:1.5;color:var(--text2)}
+.heading-item:last-child{border-bottom:none}
+.heading-item strong{color:var(--accent);font-family:'DM Sans',sans-serif;font-size:12px;font-style:normal}
+.heading-select{width:100%;padding:6px 8px;font-size:13px;border:1px solid var(--border2);border-radius:7px;background:var(--surface2);color:var(--text);outline:none;cursor:pointer;font-family:'DM Sans',sans-serif}
+.heading-select:focus{border-color:var(--accent)}
+.heading-select.correct{border-color:var(--green);background:var(--green-light);color:var(--green)}
+.heading-select.wrong{border-color:var(--red);background:var(--red-light);color:var(--red)}
+
+/* TFNG/YNG */
+.tfng-opts{display:flex;gap:6px;flex-wrap:wrap}
+.tfng-btn{padding:5px 14px;font-size:12px;font-weight:500;border:1px solid var(--border);border-radius:6px;cursor:pointer;background:var(--surface2);color:var(--text2);transition:all .15s}
+.tfng-btn:hover{background:var(--accent-light);border-color:var(--accent-mid);color:var(--accent)}
+.tfng-btn.selected{background:var(--accent);border-color:var(--accent);color:#fff}
+.tfng-btn.correct{background:var(--green-light);border-color:var(--green);color:var(--green)}
+.tfng-btn.wrong{background:var(--red-light);border-color:var(--red);color:var(--red)}
+.tfng-btn.show-correct{background:var(--green-light);border-color:var(--green);color:var(--green)}
+
+/* MC */
+.mc-opts{display:flex;flex-direction:column;gap:5px}
+.mc-opt{display:flex;align-items:flex-start;gap:8px;padding:7px 10px;border:1px solid var(--border);border-radius:7px;cursor:pointer;font-size:13px;color:var(--text);background:var(--surface2);transition:all .15s;line-height:1.5}
+.mc-opt:hover{background:var(--accent-light);border-color:var(--accent-mid)}
+.mc-opt .mc-letter{font-weight:500;color:var(--accent);min-width:16px;flex-shrink:0;margin-top:1px}
+.mc-opt.selected{background:var(--accent-light);border-color:var(--accent)}
+.mc-opt.correct{background:var(--green-light);border-color:var(--green)}
+.mc-opt.correct .mc-letter{color:var(--green)}
+.mc-opt.wrong{background:var(--red-light);border-color:var(--red)}
+.mc-opt.wrong .mc-letter{color:var(--red)}
+.mc-opt.show-correct{background:var(--green-light);border-color:var(--green)}
+.mc-opt.show-correct .mc-letter{color:var(--green)}
+
+/* Nav between passages */
+.passage-nav{display:flex;gap:8px;margin-bottom:1.5rem}
+.pnav-btn{flex:1;padding:8px;font-size:12px;font-weight:500;border:1px solid var(--border);border-radius:8px;cursor:pointer;background:var(--surface);color:var(--text2);transition:all .15s;text-align:center}
+.pnav-btn:hover{background:var(--accent-light);border-color:var(--accent-mid);color:var(--accent)}
+.pnav-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.submit-section{padding:1rem 0 .5rem}
+.submit-btn{width:100%;padding:11px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);cursor:pointer;transition:background .15s}
+.submit-btn:hover{background:#0f3360}
+.submit-btn:disabled{background:var(--border);color:var(--text3);cursor:not-allowed}
+
+.result-card{display:none;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;margin-top:1rem;text-align:center}
+.result-card.show{display:block;animation:fadeUp .4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.band-number{font-family:'Lora',serif;font-size:56px;font-weight:600;color:var(--accent);line-height:1}
+.band-sub{font-size:13px;color:var(--text2);margin-top:4px;margin-bottom:1.25rem}
+.score-pills{display:flex;gap:8px;justify-content:center;margin-bottom:1.25rem;flex-wrap:wrap}
+.pill{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:10px 14px;min-width:76px}
+.pill-num{font-size:20px;font-weight:500;color:var(--text)}
+.pill-lbl{font-size:11px;color:var(--text3);margin-top:2px}
+.band-chart{width:100%;border-collapse:collapse;font-size:12px;text-align:left;margin-bottom:1.25rem}
+.band-chart th{font-size:10px;font-weight:500;letter-spacing:.4px;text-transform:uppercase;color:var(--text3);padding:6px 8px;border-bottom:1px solid var(--border)}
+.band-chart td{padding:6px 8px;border-bottom:1px solid var(--border);color:var(--text2)}
+.band-chart tr.active td{background:var(--accent-light);color:var(--accent);font-weight:500}
+.result-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+.action-btn{padding:8px 18px;font-family:'DM Sans',sans-serif;font-size:13px;border:1px solid var(--border2);border-radius:8px;cursor:pointer;background:var(--surface2);color:var(--text);transition:all .15s}
+.action-btn:hover{background:var(--accent-light);border-color:var(--accent-mid);color:var(--accent)}
+.ak-title{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.5px;color:var(--text3);margin-bottom:8px;text-align:left;margin-top:.75rem}
+.ak-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:4px;margin-bottom:1rem}
+.ak-item{font-size:11px;padding:4px 7px;border-radius:5px;display:flex;justify-content:space-between;align-items:center;background:var(--surface2);border:1px solid var(--border)}
+.ak-item.ak-right{background:var(--green-light);border-color:#97c459;color:var(--green)}
+.ak-item.ak-wrong{background:var(--red-light);border-color:#f09595;color:var(--red)}
+.aq-n{font-weight:500}.aq-a{font-style:italic;font-size:10px;max-width:70px;text-align:right}
+
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">IELTS Reading <span>Academic · Full Practice Test · 40 Questions</span></div>
+  <div class="header-right">
+    <div class="header-timer">
+      <span class="t-val" id="timer">60:00</span>
+      <button class="t-btn" id="tbtn" onclick="toggleTimer()">&#9654; Start</button>
+    </div>
+  </div>
+</header>
+
+<div class="intro-banner">
+  <span class="tag">Academic Reading</span>
+  <p>3 passages &nbsp;·&nbsp; 40 questions &nbsp;·&nbsp; Matching Headings · True/False/Not Given · Yes/No/Not Given · Multiple Choice &nbsp;·&nbsp; 60 minutes</p>
+</div>
+
+<div class="layout">
+
+<!-- ===== PASSAGE COL ===== -->
+<div class="passage-col">
+
+  <div class="passage-nav">
+    <div class="pnav-btn active" onclick="switchPassage(1)">Passage 1</div>
+    <div class="pnav-btn" onclick="switchPassage(2)">Passage 2</div>
+    <div class="pnav-btn" onclick="switchPassage(3)">Passage 3</div>
+  </div>
+
+  <!-- PASSAGE 1 -->
+  <div class="passage-section active" id="pass1">
+    <div class="passage-header"><span class="passage-badge">Passage 1</span></div>
+    <h1 class="passage-title">The Vanishing Wetlands</h1>
+    <p class="passage-meta">Questions 1–14 &nbsp;·&nbsp; Adapted for IELTS Academic Reading practice</p>
+
+    <p class="para"><span class="para-label">A</span>Wetlands — encompassing marshes, swamps, bogs, and fens — represent some of the most productive ecosystems on Earth. Covering roughly six percent of the planet's land surface, they support an extraordinary concentration of biodiversity while simultaneously performing a range of critical ecological services. Yet despite their profound importance, wetlands have been disappearing at an alarming rate. Since 1900, it is estimated that more than half of the world's wetlands have been lost, drained primarily for agriculture, urban expansion, and industrial development.</p>
+
+    <p class="para"><span class="para-label">B</span>The ecological functions of wetlands are extraordinarily diverse. Acting as natural sponges, they absorb excess rainwater and release it gradually, thereby regulating river flow and reducing the severity of both floods and droughts. Coastal wetlands, including mangrove forests and salt marshes, provide a first line of defence against storm surges and coastal erosion — a role that has become increasingly significant as sea levels rise and tropical storms intensify. Additionally, wetland soils store vast quantities of carbon, making these ecosystems central to efforts to mitigate climate change.</p>
+
+    <p class="para"><span class="para-label">C</span>For wildlife, the significance of wetlands is equally profound. They provide breeding, feeding, and resting grounds for hundreds of millions of migratory birds, as well as critical habitat for amphibians, fish, and countless invertebrate species. Tropical wetlands, in particular, are hotspots of endemism — meaning they harbour species found nowhere else on Earth. The Pantanal in South America, the world's largest tropical wetland, is home to the jaguar, the giant river otter, and the hyacinth macaw, each of which depends on the ecosystem's intricate hydrology for survival.</p>
+
+    <p class="para"><span class="para-label">D</span>Human communities have long depended on wetlands for sustenance and livelihoods. Coastal wetlands support commercial fisheries that feed hundreds of millions of people, while inland wetlands sustain subsistence farming communities across Africa and Asia through the provision of water for irrigation. Wetland plants have been harvested for construction materials, medicines, and fuel across cultures for millennia. Yet paradoxically, it is often these same communities that drive wetland loss through overharvesting, drainage, and conversion to farmland under pressure of population growth.</p>
+
+    <p class="para"><span class="para-label">E</span>The principal driver of wetland loss globally remains agricultural conversion. Drainage schemes that transform wetlands into productive farmland have been incentivised by governments throughout the twentieth century, particularly in Europe and North America. In the United Kingdom alone, an estimated 90 percent of lowland fens have been lost since the eighteenth century. In the United States, federal policies actively encouraged the draining of swampland until the 1970s, when a growing conservation movement began to shift public and political opinion.</p>
+
+    <p class="para"><span class="para-label">F</span>Pollution represents another grave threat. Agricultural runoff laden with nitrogen and phosphorus triggers algal blooms that deplete oxygen levels, suffocating aquatic life in a process known as eutrophication. Industrial discharge and plastic waste further degrade water quality, while the introduction of invasive species disrupts native ecological communities. In some regions, the extraction of groundwater for agriculture and urban supply has lowered water tables to such a degree that wetlands have dried out entirely even without direct drainage.</p>
+
+    <p class="para"><span class="para-label">G</span>Conservation efforts have begun to reverse some losses, though progress remains uneven. The Ramsar Convention on Wetlands, established in 1971, now covers more than 2,400 designated sites worldwide, providing a framework for international cooperation. In some countries, restored wetlands are outperforming their pre-degradation states, recovering biodiversity within decades. However, critics argue that the pace of restoration falls far short of the rate of ongoing loss, and that without more aggressive policy intervention, wetlands will continue to disappear at rates incompatible with global biodiversity targets.</p>
+  </div>
+
+  <!-- PASSAGE 2 -->
+  <div class="passage-section" id="pass2">
+    <div class="passage-header"><span class="passage-badge">Passage 2</span></div>
+    <h1 class="passage-title">Rewilding: Restoring Nature's Balance</h1>
+    <p class="passage-meta">Questions 15–27 &nbsp;·&nbsp; Adapted for IELTS Academic Reading practice</p>
+
+    <p class="para"><span class="para-label">A</span>Rewilding is one of the most ambitious and controversial ideas in modern conservation. At its core, it proposes allowing — and actively assisting — ecosystems to recover their natural processes and biodiversity by reducing human management and, in some cases, reintroducing species that have been locally or regionally extinct for decades or even centuries. Unlike traditional conservation, which often focuses on preserving specific species or habitats in carefully managed states, rewilding embraces ecological dynamism and accepts a degree of unpredictability in outcomes.</p>
+
+    <p class="para"><span class="para-label">B</span>One of the most celebrated examples of rewilding is the reintroduction of grey wolves to Yellowstone National Park in the United States in 1995. Absent from the park for nearly seventy years, wolves had a dramatic effect on the behaviour of elk, which had been overgrazing riverbanks and valley floors. As elk became more cautious in open terrain, vegetation began to recover along watercourses. This, in turn, stabilised riverbanks, reduced erosion, and changed the course of rivers themselves — a phenomenon ecologists describe as a "trophic cascade." The Yellowstone case has become the defining case study in rewilding advocacy, though some researchers caution against overstating the speed and scale of the transformation.</p>
+
+    <p class="para"><span class="para-label">C</span>In Europe, rewilding efforts have focused on recovering large herbivores and carnivores that were extirpated during the agricultural expansion of past centuries. Bison have been reintroduced to the forests of Poland, Romania, and the Netherlands; beavers are returning to British rivers after four hundred years of absence; and there are active discussions about the feasibility of reintroducing lynx, wolves, and even bears to parts of Scotland and Scandinavia. These projects operate against a backdrop of changing rural landscapes, where agricultural abandonment in many areas is creating new opportunities for ecological recovery.</p>
+
+    <p class="para"><span class="para-label">D</span>Not everyone welcomes rewilding with equal enthusiasm. Farmers and rural communities often express concern about the return of large predators and the risks they pose to livestock. In Norway, for instance, the expansion of wolf populations has generated fierce political debate, with some farming communities demanding culling programmes to protect sheep. Conservationists counter that compensation schemes and non-lethal deterrents — guard dogs, electric fencing, and improved herding practices — can substantially reduce losses, but the emotional and cultural dimensions of predator reintroduction often prove harder to resolve than the practical ones.</p>
+
+    <p class="para"><span class="para-label">E</span>One area of growing interest is marine rewilding — the restoration of ocean ecosystems through measures such as the removal of invasive species, the regeneration of seagrass meadows and oyster reefs, and the protection of key predators including sharks and large whales. Whale populations, once decimated by commercial hunting, play a surprisingly important role in ocean nutrient cycling: their feeding dives stir nutrient-rich water to the surface, and their carcasses, when they sink to the seabed, sustain entire communities of deep-sea organisms. The recovery of whale populations in the Southern Ocean has been associated with measurable increases in primary productivity.</p>
+
+    <p class="para"><span class="para-label">F</span>The philosophical underpinning of rewilding challenges some deeply held assumptions about the relationship between humans and nature. Traditional conservation has often treated nature as something fragile, requiring constant human stewardship to survive. Rewilding, by contrast, posits that nature is resilient — that given space and time, ecosystems can largely recover on their own, with targeted interventions at critical moments. This perspective invites a fundamental rethinking of land use, suggesting that vast areas currently devoted to low-productivity agriculture or degraded forestry might yield greater ecological and social value if allowed to regenerate.</p>
+  </div>
+
+  <!-- PASSAGE 3 -->
+  <div class="passage-section" id="pass3">
+    <div class="passage-header"><span class="passage-badge">Passage 3</span></div>
+    <h1 class="passage-title">The Economics of Biodiversity Loss</h1>
+    <p class="passage-meta">Questions 28–40 &nbsp;·&nbsp; Adapted for IELTS Academic Reading practice</p>
+
+    <p class="para"><span class="para-label">A</span>For most of human history, nature has been treated as an inexhaustible resource — a backdrop to economic activity rather than a factor within it. The consequences of this assumption are now becoming impossible to ignore. A landmark study published in 2021, the Dasgupta Review, commissioned by the UK Treasury, argued that biodiversity underpins the economy in ways that conventional economic models have consistently failed to capture. The review's central finding was stark: humanity is consuming natural capital faster than ecosystems can replenish it, and the long-term costs of this deficit will dwarf those of the 2008 financial crisis.</p>
+
+    <p class="para"><span class="para-label">B</span>The concept of "ecosystem services" — the benefits that functioning natural systems provide to human societies — has become central to contemporary debates about conservation economics. These services fall into several categories: provisioning services such as food, freshwater, and timber; regulating services such as climate regulation, flood control, and disease suppression; and cultural services including recreation, spiritual value, and the aesthetic experiences that underpin tourism. Economists have attempted to assign monetary values to these services in order to make their importance legible to policymakers accustomed to thinking in financial terms.</p>
+
+    <p class="para"><span class="para-label">C</span>Some estimates of the total economic value of ecosystem services are staggering. A frequently cited 1997 study by Robert Costanza and colleagues estimated the annual value of global ecosystem services at $33 trillion — nearly double the world's GDP at the time. Subsequent studies have revised this figure upward, with some estimates exceeding $125 trillion per year. While critics question the methodologies underlying such valuations, the exercise highlights the extraordinary dependence of human economies on natural systems that are currently unpriced and therefore invisible to markets.</p>
+
+    <p class="para"><span class="para-label">D</span>Agriculture provides perhaps the clearest illustration of this dependence. Approximately 75 percent of global food crops depend, to some degree, on animal pollination — a service provided predominantly by wild bees and other insects. The economic value of pollination services has been estimated at between $235 billion and $577 billion per year globally. Yet insect populations have been declining sharply in many parts of the world due to habitat loss, pesticide use, and climate change. The potential economic consequences of a major pollinator collapse would be catastrophic for food systems worldwide.</p>
+
+    <p class="para"><span class="para-label">E</span>The pharmaceutical industry offers another angle on nature's economic value. An estimated 70 percent of cancer drugs approved over the past 25 years are derived from natural compounds or inspired by them. The tropical forests, coral reefs, and marine sediments that harbour much of the world's undiscovered biodiversity are, in this sense, biological libraries of incalculable potential value. The extinction of a species before its properties have been studied represents not merely an ecological loss but a foreclosure on future knowledge and economic value.</p>
+
+    <p class="para"><span class="para-label">F</span>Despite growing awareness of these issues, market mechanisms have generally failed to protect biodiversity. The fundamental problem is that most ecosystem services are public goods — their benefits are diffuse and non-excludable, meaning that individuals and companies can benefit from them without paying. This creates a systematic underinvestment in conservation and an overexploitation of natural resources. Various policy instruments have been proposed to address this market failure, including payments for ecosystem services (PES), biodiversity offsets, and the reform of agricultural subsidies that currently incentivise environmentally destructive practices.</p>
+
+    <p class="para"><span class="para-label">G</span>There is growing momentum behind the idea of incorporating natural capital into national accounting frameworks — measuring biodiversity and ecosystem health alongside GDP as indicators of a nation's true wealth. Several countries, including the United Kingdom, New Zealand, and Costa Rica, have taken steps in this direction. Proponents argue that such frameworks would create political incentives for conservation by making biodiversity loss as visible and politically salient as economic contraction. Whether this institutional innovation will prove sufficient to reverse the current trajectory of global biodiversity loss remains, however, an open question.</p>
+  </div>
+
+</div><!-- /passage-col -->
+
+<!-- ===== QUESTIONS COL ===== -->
+<div class="questions-col">
+
+  <div class="passage-nav">
+    <div class="pnav-btn active" id="qnav1" onclick="switchPassage(1)">Passage 1</div>
+    <div class="pnav-btn" id="qnav2" onclick="switchPassage(2)">Passage 2</div>
+    <div class="pnav-btn" id="qnav3" onclick="switchPassage(3)">Passage 3</div>
+  </div>
+
+  <!-- ===== Q SECTION 1 ===== -->
+  <div class="q-section active" id="qs1">
+
+    <div class="sec-header">
+      <span class="sec-num">Questions 1–7</span>
+      <span class="sec-title">Matching Headings</span>
+    </div>
+    <div class="sec-instruction">
+      The reading passage has seven paragraphs, <strong>A–G</strong>. Choose the correct heading for each paragraph from the list of headings below.
+    </div>
+
+    <div class="heading-list">
+      <div class="heading-list-title">List of Headings</div>
+      <div class="heading-item"><strong>i</strong> &nbsp; International frameworks and the pace of recovery</div>
+      <div class="heading-item"><strong>ii</strong> &nbsp; The role of pollution and invasive species</div>
+      <div class="heading-item"><strong>iii</strong> &nbsp; Human dependence on wetland resources</div>
+      <div class="heading-item"><strong>iv</strong> &nbsp; A global ecosystem in steep decline</div>
+      <div class="heading-item"><strong>v</strong> &nbsp; Wildlife habitats of exceptional richness</div>
+      <div class="heading-item"><strong>vi</strong> &nbsp; Agricultural drainage as the dominant cause of loss</div>
+      <div class="heading-item"><strong>vii</strong> &nbsp; The multiple ecological functions of wetlands</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">Question 1 — Paragraph A</div>
+      <select class="heading-select" id="q1" data-ans="iv">
+        <option value="">— Select heading —</option>
+        <option value="i">i</option><option value="ii">ii</option><option value="iii">iii</option>
+        <option value="iv">iv</option><option value="v">v</option><option value="vi">vi</option><option value="vii">vii</option>
+      </select>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 2 — Paragraph B</div>
+      <select class="heading-select" id="q2" data-ans="vii">
+        <option value="">— Select heading —</option>
+        <option value="i">i</option><option value="ii">ii</option><option value="iii">iii</option>
+        <option value="iv">iv</option><option value="v">v</option><option value="vi">vi</option><option value="vii">vii</option>
+      </select>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 3 — Paragraph C</div>
+      <select class="heading-select" id="q3" data-ans="v">
+        <option value="">— Select heading —</option>
+        <option value="i">i</option><option value="ii">ii</option><option value="iii">iii</option>
+        <option value="iv">iv</option><option value="v">v</option><option value="vi">vi</option><option value="vii">vii</option>
+      </select>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 4 — Paragraph D</div>
+      <select class="heading-select" id="q4" data-ans="iii">
+        <option value="">— Select heading —</option>
+        <option value="i">i</option><option value="ii">ii</option><option value="iii">iii</option>
+        <option value="iv">iv</option><option value="v">v</option><option value="vi">vi</option><option value="vii">vii</option>
+      </select>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 5 — Paragraph E</div>
+      <select class="heading-select" id="q5" data-ans="vi">
+        <option value="">— Select heading —</option>
+        <option value="i">i</option><option value="ii">ii</option><option value="iii">iii</option>
+        <option value="iv">iv</option><option value="v">v</option><option value="vi">vi</option><option value="vii">vii</option>
+      </select>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 6 — Paragraph F</div>
+      <select class="heading-select" id="q6" data-ans="ii">
+        <option value="">— Select heading —</option>
+        <option value="i">i</option><option value="ii">ii</option><option value="iii">iii</option>
+        <option value="iv">iv</option><option value="v">v</option><option value="vi">vi</option><option value="vii">vii</option>
+      </select>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 7 — Paragraph G</div>
+      <select class="heading-select" id="q7" data-ans="i">
+        <option value="">— Select heading —</option>
+        <option value="i">i</option><option value="ii">ii</option><option value="iii">iii</option>
+        <option value="iv">iv</option><option value="v">v</option><option value="vi">vi</option><option value="vii">vii</option>
+      </select>
+    </div>
+
+    <div class="sec-header">
+      <span class="sec-num">Questions 8–14</span>
+      <span class="sec-title">True / False / Not Given</span>
+    </div>
+    <div class="sec-instruction">Do the following statements agree with the information given in Passage 1? Write <strong>TRUE</strong>, <strong>FALSE</strong>, or <strong>NOT GIVEN</strong>.</div>
+
+    <div class="q-card">
+      <div class="q-num">Question 8</div>
+      <div class="q-text">Wetlands currently cover more than ten percent of the Earth's land surface.</div>
+      <div class="tfng-opts" data-q="8" data-ans="FALSE">
+        <button class="tfng-btn" onclick="selectTFNG(this,8,'TRUE')">TRUE</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,8,'FALSE')">FALSE</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,8,'NOT GIVEN')">NOT GIVEN</button>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 9</div>
+      <div class="q-text">Coastal wetlands play an increasingly important role in protecting against storm damage as climate change intensifies.</div>
+      <div class="tfng-opts" data-q="9" data-ans="TRUE">
+        <button class="tfng-btn" onclick="selectTFNG(this,9,'TRUE')">TRUE</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,9,'FALSE')">FALSE</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,9,'NOT GIVEN')">NOT GIVEN</button>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 10</div>
+      <div class="q-text">The Pantanal is the world's largest wetland of any kind.</div>
+      <div class="tfng-opts" data-q="10" data-ans="FALSE">
+        <button class="tfng-btn" onclick="selectTFNG(this,10,'TRUE')">TRUE</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,10,'FALSE')">FALSE</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,10,'NOT GIVEN')">NOT GIVEN</button>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 11</div>
+      <div class="q-text">More than ninety percent of lowland fens in the UK have been destroyed since the 1700s.</div>
+      <div class="tfng-opts" data-q="11" data-ans="TRUE">
+        <button class="tfng-btn" onclick="selectTFNG(this,11,'TRUE')">TRUE</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,11,'FALSE')">FALSE</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,11,'NOT GIVEN')">NOT GIVEN</button>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 12</div>
+      <div class="q-text">The United States government always opposed wetland drainage throughout the twentieth century.</div>
+      <div class="tfng-opts" data-q="12" data-ans="FALSE">
+        <button class="tfng-btn" onclick="selectTFNG(this,12,'TRUE')">TRUE</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,12,'FALSE')">FALSE</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,12,'NOT GIVEN')">NOT GIVEN</button>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 13</div>
+      <div class="q-text">Eutrophication is a process caused by excess nutrients entering wetland ecosystems.</div>
+      <div class="tfng-opts" data-q="13" data-ans="TRUE">
+        <button class="tfng-btn" onclick="selectTFNG(this,13,'TRUE')">TRUE</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,13,'FALSE')">FALSE</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,13,'NOT GIVEN')">NOT GIVEN</button>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 14</div>
+      <div class="q-text">The Ramsar Convention has been signed by every country in the world.</div>
+      <div class="tfng-opts" data-q="14" data-ans="NOT GIVEN">
+        <button class="tfng-btn" onclick="selectTFNG(this,14,'TRUE')">TRUE</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,14,'FALSE')">FALSE</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,14,'NOT GIVEN')">NOT GIVEN</button>
+      </div>
+    </div>
+
+  </div><!-- /qs1 -->
+
+  <!-- ===== Q SECTION 2 ===== -->
+  <div class="q-section" id="qs2">
+
+    <div class="sec-header">
+      <span class="sec-num">Questions 15–20</span>
+      <span class="sec-title">Matching Headings</span>
+    </div>
+    <div class="sec-instruction">
+      Passage 2 has six paragraphs, <strong>A–F</strong>. Choose the correct heading for each paragraph from the list below.
+    </div>
+
+    <div class="heading-list">
+      <div class="heading-list-title">List of Headings</div>
+      <div class="heading-item"><strong>i</strong> &nbsp; Opposition from rural communities and proposed solutions</div>
+      <div class="heading-item"><strong>ii</strong> &nbsp; A rethinking of the human role in ecological management</div>
+      <div class="heading-item"><strong>iii</strong> &nbsp; Reintroducing species to European landscapes</div>
+      <div class="heading-item"><strong>iv</strong> &nbsp; The definition and philosophy of rewilding</div>
+      <div class="heading-item"><strong>v</strong> &nbsp; Restoring ocean biodiversity and nutrient cycles</div>
+      <div class="heading-item"><strong>vi</strong> &nbsp; Wolves and the transformation of a national park</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">Question 15 — Paragraph A</div>
+      <select class="heading-select" id="q15" data-ans="iv">
+        <option value="">— Select heading —</option>
+        <option value="i">i</option><option value="ii">ii</option><option value="iii">iii</option>
+        <option value="iv">iv</option><option value="v">v</option><option value="vi">vi</option>
+      </select>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 16 — Paragraph B</div>
+      <select class="heading-select" id="q16" data-ans="vi">
+        <option value="">— Select heading —</option>
+        <option value="i">i</option><option value="ii">ii</option><option value="iii">iii</option>
+        <option value="iv">iv</option><option value="v">v</option><option value="vi">vi</option>
+      </select>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 17 — Paragraph C</div>
+      <select class="heading-select" id="q17" data-ans="iii">
+        <option value="">— Select heading —</option>
+        <option value="i">i</option><option value="ii">ii</option><option value="iii">iii</option>
+        <option value="iv">iv</option><option value="v">v</option><option value="vi">vi</option>
+      </select>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 18 — Paragraph D</div>
+      <select class="heading-select" id="q18" data-ans="i">
+        <option value="">— Select heading —</option>
+        <option value="i">i</option><option value="ii">ii</option><option value="iii">iii</option>
+        <option value="iv">iv</option><option value="v">v</option><option value="vi">vi</option>
+      </select>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 19 — Paragraph E</div>
+      <select class="heading-select" id="q19" data-ans="v">
+        <option value="">— Select heading —</option>
+        <option value="i">i</option><option value="ii">ii</option><option value="iii">iii</option>
+        <option value="iv">iv</option><option value="v">v</option><option value="vi">vi</option>
+      </select>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 20 — Paragraph F</div>
+      <select class="heading-select" id="q20" data-ans="ii">
+        <option value="">— Select heading —</option>
+        <option value="i">i</option><option value="ii">ii</option><option value="iii">iii</option>
+        <option value="iv">iv</option><option value="v">v</option><option value="vi">vi</option>
+      </select>
+    </div>
+
+    <div class="sec-header">
+      <span class="sec-num">Questions 21–27</span>
+      <span class="sec-title">Yes / No / Not Given</span>
+    </div>
+    <div class="sec-instruction">Do the following statements reflect the claims of the writer in Passage 2? Write <strong>YES</strong>, <strong>NO</strong>, or <strong>NOT GIVEN</strong>.</div>
+
+    <div class="q-card">
+      <div class="q-num">Question 21</div>
+      <div class="q-text">Rewilding requires ecosystems to be managed intensively at every stage of recovery.</div>
+      <div class="tfng-opts" data-q="21" data-ans="NO">
+        <button class="tfng-btn" onclick="selectTFNG(this,21,'YES')">YES</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,21,'NO')">NO</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,21,'NOT GIVEN')">NOT GIVEN</button>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 22</div>
+      <div class="q-text">The reintroduction of wolves to Yellowstone caused elk to avoid certain open areas.</div>
+      <div class="tfng-opts" data-q="22" data-ans="YES">
+        <button class="tfng-btn" onclick="selectTFNG(this,22,'YES')">YES</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,22,'NO')">NO</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,22,'NOT GIVEN')">NOT GIVEN</button>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 23</div>
+      <div class="q-text">All scientists agree that the changes at Yellowstone happened faster than expected.</div>
+      <div class="tfng-opts" data-q="23" data-ans="NO">
+        <button class="tfng-btn" onclick="selectTFNG(this,23,'YES')">YES</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,23,'NO')">NO</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,23,'NOT GIVEN')">NOT GIVEN</button>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 24</div>
+      <div class="q-text">Beavers had been absent from British rivers for approximately four centuries before their return.</div>
+      <div class="tfng-opts" data-q="24" data-ans="YES">
+        <button class="tfng-btn" onclick="selectTFNG(this,24,'YES')">YES</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,24,'NO')">NO</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,24,'NOT GIVEN')">NOT GIVEN</button>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 25</div>
+      <div class="q-text">Norwegian farmers are legally prohibited from requesting the culling of wolves.</div>
+      <div class="tfng-opts" data-q="25" data-ans="NOT GIVEN">
+        <button class="tfng-btn" onclick="selectTFNG(this,25,'YES')">YES</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,25,'NO')">NO</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,25,'NOT GIVEN')">NOT GIVEN</button>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 26</div>
+      <div class="q-text">Whale carcasses on the ocean floor provide food for deep-sea organisms.</div>
+      <div class="tfng-opts" data-q="26" data-ans="YES">
+        <button class="tfng-btn" onclick="selectTFNG(this,26,'YES')">YES</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,26,'NO')">NO</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,26,'NOT GIVEN')">NOT GIVEN</button>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 27</div>
+      <div class="q-text">The writer believes rewilding will completely replace traditional conservation methods within a decade.</div>
+      <div class="tfng-opts" data-q="27" data-ans="NOT GIVEN">
+        <button class="tfng-btn" onclick="selectTFNG(this,27,'YES')">YES</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,27,'NO')">NO</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,27,'NOT GIVEN')">NOT GIVEN</button>
+      </div>
+    </div>
+
+  </div><!-- /qs2 -->
+
+  <!-- ===== Q SECTION 3 ===== -->
+  <div class="q-section" id="qs3">
+
+    <div class="sec-header">
+      <span class="sec-num">Questions 28–33</span>
+      <span class="sec-title">Multiple Choice</span>
+    </div>
+    <div class="sec-instruction">Choose the correct letter A, B, C or D.</div>
+
+    <div class="q-card">
+      <div class="q-num">Question 28</div>
+      <div class="q-text">The Dasgupta Review's main argument was that:</div>
+      <div class="mc-opts" data-q="28" data-ans="B">
+        <div class="mc-opt" onclick="selectMC(this,28,'A')"><span class="mc-letter">A</span><span>The 2008 financial crisis caused significant biodiversity loss.</span></div>
+        <div class="mc-opt" onclick="selectMC(this,28,'B')"><span class="mc-letter">B</span><span>Humanity is using natural resources faster than they can be replaced, with severe long-term economic consequences.</span></div>
+        <div class="mc-opt" onclick="selectMC(this,28,'C')"><span class="mc-letter">C</span><span>GDP is the most reliable measure of a nation's overall wealth.</span></div>
+        <div class="mc-opt" onclick="selectMC(this,28,'D')"><span class="mc-letter">D</span><span>The UK economy is more dependent on biodiversity than any other country.</span></div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">Question 29</div>
+      <div class="q-text">Which of the following is described as a "regulating service" in Passage 3?</div>
+      <div class="mc-opts" data-q="29" data-ans="C">
+        <div class="mc-opt" onclick="selectMC(this,29,'A')"><span class="mc-letter">A</span><span>Timber production</span></div>
+        <div class="mc-opt" onclick="selectMC(this,29,'B')"><span class="mc-letter">B</span><span>Cultural tourism</span></div>
+        <div class="mc-opt" onclick="selectMC(this,29,'C')"><span class="mc-letter">C</span><span>Flood control</span></div>
+        <div class="mc-opt" onclick="selectMC(this,29,'D')"><span class="mc-letter">D</span><span>Freshwater supply</span></div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">Question 30</div>
+      <div class="q-text">According to the passage, what proportion of global food crops depend on animal pollination?</div>
+      <div class="mc-opts" data-q="30" data-ans="C">
+        <div class="mc-opt" onclick="selectMC(this,30,'A')"><span class="mc-letter">A</span><span>About half</span></div>
+        <div class="mc-opt" onclick="selectMC(this,30,'B')"><span class="mc-letter">B</span><span>About two-thirds</span></div>
+        <div class="mc-opt" onclick="selectMC(this,30,'C')"><span class="mc-letter">C</span><span>About three-quarters</span></div>
+        <div class="mc-opt" onclick="selectMC(this,30,'D')"><span class="mc-letter">D</span><span>Almost all</span></div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">Question 31</div>
+      <div class="q-text">The writer uses the pharmaceutical industry to illustrate that:</div>
+      <div class="mc-opts" data-q="31" data-ans="D">
+        <div class="mc-opt" onclick="selectMC(this,31,'A')"><span class="mc-letter">A</span><span>Most medicines are now produced synthetically without natural compounds.</span></div>
+        <div class="mc-opt" onclick="selectMC(this,31,'B')"><span class="mc-letter">B</span><span>Pharmaceutical companies should fund wetland conservation.</span></div>
+        <div class="mc-opt" onclick="selectMC(this,31,'C')"><span class="mc-letter">C</span><span>Coral reefs produce more drugs than tropical forests.</span></div>
+        <div class="mc-opt" onclick="selectMC(this,31,'D')"><span class="mc-letter">D</span><span>Species extinction represents a loss of potential future economic and medical value.</span></div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">Question 32</div>
+      <div class="q-text">According to the passage, why do markets typically fail to protect biodiversity?</div>
+      <div class="mc-opts" data-q="32" data-ans="A">
+        <div class="mc-opt" onclick="selectMC(this,32,'A')"><span class="mc-letter">A</span><span>Ecosystem services benefit everyone without requiring payment, so there is no financial incentive to provide them.</span></div>
+        <div class="mc-opt" onclick="selectMC(this,32,'B')"><span class="mc-letter">B</span><span>Governments actively prevent private investment in conservation.</span></div>
+        <div class="mc-opt" onclick="selectMC(this,32,'C')"><span class="mc-letter">C</span><span>Biodiversity has no measurable economic value.</span></div>
+        <div class="mc-opt" onclick="selectMC(this,32,'D')"><span class="mc-letter">D</span><span>Conservation is too expensive for private companies to fund.</span></div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">Question 33</div>
+      <div class="q-text">What is the writer's view on incorporating natural capital into national accounting?</div>
+      <div class="mc-opts" data-q="33" data-ans="C">
+        <div class="mc-opt" onclick="selectMC(this,33,'A')"><span class="mc-letter">A</span><span>It is a proven solution that will definitely reverse biodiversity loss.</span></div>
+        <div class="mc-opt" onclick="selectMC(this,33,'B')"><span class="mc-letter">B</span><span>It is an interesting idea but completely impractical to implement.</span></div>
+        <div class="mc-opt" onclick="selectMC(this,33,'C')"><span class="mc-letter">C</span><span>It is a promising development whose effectiveness remains uncertain.</span></div>
+        <div class="mc-opt" onclick="selectMC(this,33,'D')"><span class="mc-letter">D</span><span>It has already been adopted by most developed countries.</span></div>
+      </div>
+    </div>
+
+    <div class="sec-header">
+      <span class="sec-num">Questions 34–40</span>
+      <span class="sec-title">Yes / No / Not Given</span>
+    </div>
+    <div class="sec-instruction">Do the following statements reflect the claims of the writer in Passage 3? Write <strong>YES</strong>, <strong>NO</strong>, or <strong>NOT GIVEN</strong>.</div>
+
+    <div class="q-card">
+      <div class="q-num">Question 34</div>
+      <div class="q-text">Conventional economic models have accurately measured the contribution of biodiversity to human economies.</div>
+      <div class="tfng-opts" data-q="34" data-ans="NO">
+        <button class="tfng-btn" onclick="selectTFNG(this,34,'YES')">YES</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,34,'NO')">NO</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,34,'NOT GIVEN')">NOT GIVEN</button>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 35</div>
+      <div class="q-text">Costanza's 1997 estimate of global ecosystem services value exceeded the world's GDP at that time.</div>
+      <div class="tfng-opts" data-q="35" data-ans="YES">
+        <button class="tfng-btn" onclick="selectTFNG(this,35,'YES')">YES</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,35,'NO')">NO</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,35,'NOT GIVEN')">NOT GIVEN</button>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 36</div>
+      <div class="q-text">All economists agree that the methods used to calculate ecosystem service values are reliable.</div>
+      <div class="tfng-opts" data-q="36" data-ans="NO">
+        <button class="tfng-btn" onclick="selectTFNG(this,36,'YES')">YES</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,36,'NO')">NO</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,36,'NOT GIVEN')">NOT GIVEN</button>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 37</div>
+      <div class="q-text">Wild bees are the primary source of pollination services for global food crops.</div>
+      <div class="tfng-opts" data-q="37" data-ans="YES">
+        <button class="tfng-btn" onclick="selectTFNG(this,37,'YES')">YES</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,37,'NO')">NO</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,37,'NOT GIVEN')">NOT GIVEN</button>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 38</div>
+      <div class="q-text">The writer believes that payments for ecosystem services (PES) have already proven effective in all regions where they have been tried.</div>
+      <div class="tfng-opts" data-q="38" data-ans="NOT GIVEN">
+        <button class="tfng-btn" onclick="selectTFNG(this,38,'YES')">YES</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,38,'NO')">NO</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,38,'NOT GIVEN')">NOT GIVEN</button>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 39</div>
+      <div class="q-text">Current agricultural subsidies often encourage practices that are harmful to the environment.</div>
+      <div class="tfng-opts" data-q="39" data-ans="YES">
+        <button class="tfng-btn" onclick="selectTFNG(this,39,'YES')">YES</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,39,'NO')">NO</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,39,'NOT GIVEN')">NOT GIVEN</button>
+      </div>
+    </div>
+    <div class="q-card">
+      <div class="q-num">Question 40</div>
+      <div class="q-text">The writer is confident that incorporating natural capital into national accounts will be sufficient to halt global biodiversity loss.</div>
+      <div class="tfng-opts" data-q="40" data-ans="NO">
+        <button class="tfng-btn" onclick="selectTFNG(this,40,'YES')">YES</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,40,'NO')">NO</button>
+        <button class="tfng-btn" onclick="selectTFNG(this,40,'NOT GIVEN')">NOT GIVEN</button>
+      </div>
+    </div>
+
+    <div class="submit-section">
+      <button class="submit-btn" id="submitBtn" onclick="submitTest()">Submit all 40 answers</button>
+    </div>
+
+    <div class="result-card" id="resultCard">
+      <div style="font-size:12px;color:var(--text3);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px">Estimated IELTS Band</div>
+      <div style="margin:.5rem 0 .25rem"><div class="band-number" id="bandNum">—</div></div>
+      <div class="band-sub" id="bandDesc">—</div>
+      <div class="score-pills">
+        <div class="pill"><div class="pill-num" id="scTotal">—</div><div class="pill-lbl">Total / 40</div></div>
+        <div class="pill"><div class="pill-num" id="scP1">—</div><div class="pill-lbl">Pass. 1 / 14</div></div>
+        <div class="pill"><div class="pill-num" id="scP2">—</div><div class="pill-lbl">Pass. 2 / 13</div></div>
+        <div class="pill"><div class="pill-num" id="scP3">—</div><div class="pill-lbl">Pass. 3 / 13</div></div>
+      </div>
+      <table class="band-chart">
+        <thead><tr><th>Score</th><th>Band</th><th>Proficiency</th></tr></thead>
+        <tbody id="bandBody"></tbody>
+      </table>
+      <div class="ak-title">Answer summary — Passage 1</div><div class="ak-grid" id="ak1"></div>
+      <div class="ak-title">Answer summary — Passage 2</div><div class="ak-grid" id="ak2"></div>
+      <div class="ak-title">Answer summary — Passage 3</div><div class="ak-grid" id="ak3"></div>
+      <div class="result-actions">
+        <button class="action-btn" onclick="location.reload()">&#8635; Retry</button>
+        <button class="action-btn" onclick="window.print()">&#128438; Print</button>
+      </div>
+    </div>
+
+  </div><!-- /qs3 -->
+
+</div><!-- /questions-col -->
+</div><!-- /layout -->
+
+<script>
+const ANSWERS = {
+  1:'iv',2:'vii',3:'v',4:'iii',5:'vi',6:'ii',7:'i',
+  8:'FALSE',9:'TRUE',10:'FALSE',11:'TRUE',12:'FALSE',13:'TRUE',14:'NOT GIVEN',
+  15:'iv',16:'vi',17:'iii',18:'i',19:'v',20:'ii',
+  21:'NO',22:'YES',23:'NO',24:'YES',25:'NOT GIVEN',26:'YES',27:'NOT GIVEN',
+  28:'B',29:'C',30:'C',31:'D',32:'A',33:'C',
+  34:'NO',35:'YES',36:'NO',37:'YES',38:'NOT GIVEN',39:'YES',40:'NO'
+};
+
+const BAND_MAP=[
+  {min:39,max:40,band:'9.0',level:'Expert'},
+  {min:37,max:38,band:'8.5',level:'Expert'},
+  {min:35,max:36,band:'8.0',level:'Very good'},
+  {min:33,max:34,band:'7.5',level:'Good'},
+  {min:30,max:32,band:'7.0',level:'Competent'},
+  {min:27,max:29,band:'6.5',level:'Competent'},
+  {min:23,max:26,band:'6.0',level:'Modest'},
+  {min:19,max:22,band:'5.5',level:'Modest'},
+  {min:15,max:18,band:'5.0',level:'Limited'},
+  {min:0,max:14,band:'4.5 or below',level:'Limited'},
+];
+
+const userAnswers={};
+let timerInterval=null,seconds=3600,running=false;
+function pad(n){return n.toString().padStart(2,'0')}
+function updateTimerDisplay(){document.getElementById('timer').textContent=pad(Math.floor(seconds/60))+':'+pad(seconds%60)}
+function toggleTimer(){
+  const btn=document.getElementById('tbtn');
+  if(!running){
+    timerInterval=setInterval(()=>{seconds--;updateTimerDisplay();if(seconds<=0){clearInterval(timerInterval);submitTest()}},1000);
+    running=true;btn.textContent='⏸ Pause';
+  }else{clearInterval(timerInterval);running=false;btn.textContent='▶ Resume'}
+}
+
+function switchPassage(n){
+  document.querySelectorAll('.passage-section').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.q-section').forEach(q=>q.classList.remove('active'));
+  document.querySelectorAll('.pnav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('pass'+n).classList.add('active');
+  document.getElementById('qs'+n).classList.add('active');
+  document.querySelectorAll('.pnav-btn').forEach((b,i)=>{if(i===n-1)b.classList.add('active')});
+  document.getElementById('qnav'+n).classList.add('active');
+  document.querySelector('.passage-col').scrollTop=0;
+  document.querySelector('.questions-col').scrollTop=0;
+}
+
+function selectTFNG(el,q,val){
+  if(document.getElementById('submitBtn').disabled)return;
+  el.closest('.tfng-opts').querySelectorAll('.tfng-btn').forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');userAnswers[q]=val;
+}
+function selectMC(el,q,val){
+  if(document.getElementById('submitBtn').disabled)return;
+  el.closest('.mc-opts').querySelectorAll('.mc-opt').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');userAnswers[q]=val;
+}
+
+function submitTest(){
+  clearInterval(timerInterval);running=false;
+  document.getElementById('tbtn').textContent='⏹ Ended';
+  document.getElementById('submitBtn').disabled=true;
+
+  let total=0,p1=0,p2=0,p3=0;
+  const items1=[],items2=[],items3=[];
+
+  // Matching headings Q1-7
+  for(let q=1;q<=7;q++){
+    const sel=document.getElementById('q'+q);
+    const correct=ANSWERS[q],given=sel.value||null,isRight=given===correct;
+    if(isRight){total++;p1++;}
+    sel.disabled=true;sel.classList.add(isRight?'correct':'wrong');
+    items1.push({q:'Q'+q,given:given||'—',correct,right:isRight});
+  }
+  // TFNG Q8-14
+  for(let q=8;q<=14;q++){
+    const c=document.querySelector(`.tfng-opts[data-q="${q}"]`);
+    const correct=ANSWERS[q],given=userAnswers[q]||null,isRight=given===correct;
+    if(isRight){total++;p1++;}
+    c.querySelectorAll('.tfng-btn').forEach(b=>{
+      b.disabled=true;
+      if(b.textContent.trim()===correct&&!isRight)b.classList.add('show-correct');
+      if(b.textContent.trim()===given){b.classList.remove('selected');b.classList.add(isRight?'correct':'wrong');}
+    });
+    items1.push({q:'Q'+q,given:given||'—',correct,right:isRight});
+  }
+
+  // Matching headings Q15-20
+  for(let q=15;q<=20;q++){
+    const sel=document.getElementById('q'+q);
+    const correct=ANSWERS[q],given=sel.value||null,isRight=given===correct;
+    if(isRight){total++;p2++;}
+    sel.disabled=true;sel.classList.add(isRight?'correct':'wrong');
+    items2.push({q:'Q'+q,given:given||'—',correct,right:isRight});
+  }
+  // YNG Q21-27
+  for(let q=21;q<=27;q++){
+    const c=document.querySelector(`.tfng-opts[data-q="${q}"]`);
+    const correct=ANSWERS[q],given=userAnswers[q]||null,isRight=given===correct;
+    if(isRight){total++;p2++;}
+    c.querySelectorAll('.tfng-btn').forEach(b=>{
+      b.disabled=true;
+      if(b.textContent.trim()===correct&&!isRight)b.classList.add('show-correct');
+      if(b.textContent.trim()===given){b.classList.remove('selected');b.classList.add(isRight?'correct':'wrong');}
+    });
+    items2.push({q:'Q'+q,given:given||'—',correct,right:isRight});
+  }
+
+  // MC Q28-33
+  for(let q=28;q<=33;q++){
+    const c=document.querySelector(`.mc-opts[data-q="${q}"]`);
+    const correct=ANSWERS[q],given=userAnswers[q]||null,isRight=given===correct;
+    if(isRight){total++;p3++;}
+    c.querySelectorAll('.mc-opt').forEach(opt=>{
+      const v=opt.querySelector('.mc-letter').textContent.trim();
+      opt.style.cursor='default';
+      if(v===correct&&!isRight)opt.classList.add('show-correct');
+      if(v===given){opt.classList.remove('selected');opt.classList.add(isRight?'correct':'wrong');}
+    });
+    items3.push({q:'Q'+q,given:given||'—',correct,right:isRight});
+  }
+  // YNG Q34-40
+  for(let q=34;q<=40;q++){
+    const c=document.querySelector(`.tfng-opts[data-q="${q}"]`);
+    const correct=ANSWERS[q],given=userAnswers[q]||null,isRight=given===correct;
+    if(isRight){total++;p3++;}
+    c.querySelectorAll('.tfng-btn').forEach(b=>{
+      b.disabled=true;
+      if(b.textContent.trim()===correct&&!isRight)b.classList.add('show-correct');
+      if(b.textContent.trim()===given){b.classList.remove('selected');b.classList.add(isRight?'correct':'wrong');}
+    });
+    items3.push({q:'Q'+q,given:given||'—',correct,right:isRight});
+  }
+
+  const band=BAND_MAP.find(b=>total>=b.min&&total<=b.max);
+  document.getElementById('bandNum').textContent=band.band;
+  document.getElementById('bandDesc').textContent=band.level;
+  document.getElementById('scTotal').textContent=total+'/40';
+  document.getElementById('scP1').textContent=p1+'/14';
+  document.getElementById('scP2').textContent=p2+'/13';
+  document.getElementById('scP3').textContent=p3+'/13';
+
+  const tbody=document.getElementById('bandBody');
+  BAND_MAP.forEach(b=>{
+    const tr=document.createElement('tr');
+    const range=b.min===b.max?b.min:b.min+'–'+b.max;
+    tr.innerHTML=`<td>${range}</td><td>${b.band}</td><td>${b.level}</td>`;
+    if(b===band)tr.classList.add('active');
+    tbody.appendChild(tr);
+  });
+
+  [[items1,'ak1'],[items2,'ak2'],[items3,'ak3']].forEach(([items,id])=>{
+    const g=document.getElementById(id);
+    items.forEach(item=>{
+      const d=document.createElement('div');
+      d.className='ak-item '+(item.right?'ak-right':'ak-wrong');
+      d.innerHTML=`<span class="aq-n">${item.q}</span><span class="aq-a">${item.right?item.given:item.correct}</span>`;
+      g.appendChild(d);
+    });
+  });
+
+  const rc=document.getElementById('resultCard');
+  rc.classList.add('show');
+  switchPassage(3);
+  setTimeout(()=>rc.scrollIntoView({behavior:'smooth',block:'nearest'}),300);
+}
+</script>
+</body>
+</html>
